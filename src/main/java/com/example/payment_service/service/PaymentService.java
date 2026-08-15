@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.payment_service.dto.CreatePaymentRequest;
 import com.example.payment_service.dto.PaymentResponse;
+import com.example.payment_service.exception.PaymentNotFoundException;
 import com.example.payment_service.model.Payment;
 import com.example.payment_service.repository.PaymentRepository;
 
@@ -38,5 +39,11 @@ public class PaymentService {
                 payment.getId(),
                 payment.getStatus()
         );
+    }
+
+    public PaymentResponse getPaymentById(Long id) {
+        Payment payment = paymentRepository.findById(id)
+                .orElseThrow(() -> new PaymentNotFoundException(id));
+        return toResponse(payment);
     }
 }
